@@ -32,16 +32,23 @@ document.querySelectorAll('.nav-links a').forEach(function(link) {
 async function handleSubmit(e) {
   e.preventDefault();
   const form = e.target;
-  const res = await fetch(form.action, {
-    method: 'POST',
-    body: new FormData(form),
-    headers: { 'Accept': 'application/json' }
-  });
-  if (res.ok) {
+  const btn = form.querySelector('.submit-btn');
+  // Show feedback at once, and block double sends while the request runs
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) throw new Error('Form service returned ' + res.status);
     document.getElementById('contactForm').style.display = 'none';
     document.getElementById('successMsg').style.display = 'block';
-  } else {
-    alert('Something went wrong. Please try again.');
+  } catch (err) {
+    alert('Something went wrong. Please try again, or email me at kaan.myumyunn@gmail.com.');
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
   }
 }
 

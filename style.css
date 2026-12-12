@@ -383,3 +383,53 @@ body.dark ::placeholder {
 body.dark .back-to-top { background: var(--text); color: var(--bg); }
 body.dark .copy-email-btn { color: var(--muted); }
 body.dark .copy-email-btn:hover { color: var(--text); }
+/* ── EXPERIENCE AND PROJECT EXTRAS ── */
+.project-header { flex-wrap: wrap; gap: 0.25rem 1rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
+.project-date { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.project-meta { font-size: 0.82rem; color: var(--muted); margin: -0.2rem 0 0.75rem; }
+
+/* ── SKILLS IN TWO COLUMNS ── */
+.skills-columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+@media (max-width: 620px) {
+  .skills-columns { grid-template-columns: 1fr; }
+}
+
+/* ── CERTIFICATES LIST ── */
+.edu-certs { margin-top: 0.5rem; }
+
+/* ── UX PASS ── */
+/* Jakob's Law: the name in the nav takes you back to the top, as on most sites */
+.nav-name:hover { text-decoration: none; }
+
+/* Von Restorff + Fitts: Download CV is the one solid, slightly larger action in the hero */
+.tag-cv { padding: 0.5rem 1.05rem; font-size: 0.82rem; }
+
+/* Similarity: the status label is not clickable, so it looks like the other labels, not like a button */
+.tag-status {
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  gap: 0.45rem;
+}
+.tag-status::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: #16a34a; flex-shrink: 0;
+}
+body.dark .tag-status { background: var(--card); color: var(--text); }
+
+/* Fitts's Law: bigger click and tap areas, same look */
+.nav-links a { display: inline-block; padding: 0.55rem 0; }
+.project-link { display: inline-block; padding: 0.35rem 0; margin: -0.35rem 0; }
+.social-icon, .dark-toggle, .hamburger { position: relative; }
+.social-icon::after, .dark-toggle::after, .hamburger::after {
+  content: ''; position: absolute; inset: -4px;
+}
+/* These two have a 1px border, so reach 1px further to end 4px outside it */
+.dark-toggle::after, .hamburger::after { inset: -5px; }
+@media (max-width: 620px) {
+  .nav-links { gap: 0; }
+  .nav-links a { display: block; padding: 0.6rem 0; }
+}
+
+/* Doherty Threshold: the send button shows it is working */
+.submit-btn:disabled { opacity: 0.6; cursor: wait; }
